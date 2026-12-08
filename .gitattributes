@@ -1,0 +1,7 @@
+# Texto sempre com LF no repositório (o Windows não reclama mais de LF/CRLF)
+* text=auto eol=lf
+
+# Binários: nunca converter
+*.png  binary
+*.ico  binary
+*.woff2 binary
