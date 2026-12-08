@@ -1,0 +1,117 @@
+{
+  "name": "Alex Rivera",
+  "language": "English",
+  "level": "C1",
+  "role": "Analytics Engineer at Lumina Health",
+  "about": "Alex Rivera. Data analyst with 3 years of professional experience, based in Lisbon, Portugal. Works remotely. Bachelor's in Economics (University of Porto, 2021). Speaks Portuguese (native), English (advanced) and Spanish (intermediate).\n\nRoles (newest first)\n- Northwind Retail, Data Analyst, 03/2023 to now. Owns the weekly sales dashboard used by 40 store managers (Power BI, SQL Server). Rebuilt the refresh pipeline in Python and dbt: refresh time went from 55 minutes to 9 minutes. Wrote the team's SQL style guide.\n- Brightwave Consulting, Junior Analyst, 09/2021 to 02/2023. Built reports for 6 clients in logistics and retail. Automated a monthly report in Excel and Python that saved about 12 hours of manual work per month. Presented results to client directors every quarter.\n\nStories\n1. Faster dashboard (Northwind, 2024). The weekly dashboard took 55 minutes to refresh and managers complained. Alex profiled the queries, moved the heavy joins into dbt models and added incremental loading. Result: 9 minutes, and complaints stopped.\n2. Disagreement about a metric (Northwind, 2024). Sales and Finance defined \"active customer\" differently. Alex organized one meeting, showed both definitions with real numbers, and the two teams agreed on one definition that is now documented.\n3. Tight deadline (Brightwave, 2022). A client needed a churn report in 3 days before a board meeting. Alex cut the scope to the 5 most important charts, worked with the client daily and delivered a day early.\n4. Learning fast. Learned dbt in 3 weeks on the job because the team needed it, then taught it to two colleagues.\n\nStrengths: learns fast, explains data to non-technical people, careful with details.\nReal weakness: tends to over-polish dashboards; now sets a time limit for each task and ships a first version early.\nOutside work: runs 10 km on weekends, plays chess online.\nWhy leaving soon: wants to work closer to data engineering and production data pipelines.\n\nHonest gaps: no cloud certification yet (studying for the Azure Data Fundamentals exam, planned for next quarter). Has not used Airflow or Spark in a job. Closest experience: scheduled pipelines with dbt and Python scripts, and SQL on tables of about 200 million rows.",
+  "job": "Role: Analytics Engineer at Lumina Health (remote, Europe).\nPosting: build and maintain dbt models, own data quality tests, work with analysts and product managers, SQL and Python, familiarity with a cloud warehouse (BigQuery, Snowflake or similar), nice to have: Airflow, CI/CD for data. 2+ years of experience.\nCompany: Lumina Health makes scheduling software for clinics, about 300 employees. Says it values clear documentation and small, fast releases.\nProcess: 30 minute call with a recruiter, then a technical SQL exercise, then a team interview.",
+  "rules": "- Never say I have used Airflow or Spark. Say I have used dbt and scheduled Python scripts and would learn Airflow.\n- Never mention my current employer's internal numbers other than the ones written above.\n- Never talk about age, family or health.",
+  "memory": "",
+  "vocabulary": [
+    "dbt",
+    "Airflow",
+    "BigQuery",
+    "Snowflake",
+    "Northwind",
+    "Brightwave",
+    "Lumina Health",
+    "Power BI",
+    "SQL Server"
+  ],
+  "askThem": [
+    "What does the first 90 days look like for an analytics engineer here?",
+    "How does the team handle data quality incidents today?",
+    "How do analysts and engineers split the work on dbt models?",
+    "What are the next steps after this call?"
+  ],
+  "answers": [
+    {
+      "id": "about-me",
+      "title": "Tell me about yourself",
+      "triggers": [
+        "\\btell (me|us) (a (bit|little) )?(more )?about yourself\\b",
+        "\\bwalk (me|us) through your (background|resume|cv)\\b"
+      ],
+      "text": "I'm a data analyst with three years of experience, based in Lisbon.\nI started at a consulting firm building reports for clients, and today at Northwind Retail I own the sales dashboard that 40 store managers use every week. I rebuilt its pipeline with dbt and Python, so a refresh that took 55 minutes now takes 9. I want to move closer to data engineering, and this role is exactly that.",
+      "mode": "base",
+      "topic": false
+    },
+    {
+      "id": "why-lumina",
+      "title": "Why Lumina Health?",
+      "triggers": [
+        "\\bwhy (do you want to work (here|with us)|lumina|this company)\\b",
+        "\\bwhat made you apply\\b"
+      ],
+      "text": "I read on your site that you value clear documentation and small, fast releases.\nThat's how I work: at Northwind I wrote the team's SQL style guide and I ship first versions early. And the role mixes dbt, data quality and working with analysts, which is the direction I want for my career.",
+      "mode": "base",
+      "topic": false
+    },
+    {
+      "id": "weakness",
+      "title": "What is your biggest weakness?",
+      "triggers": [
+        "\\bweakness(es)?\\b"
+      ],
+      "text": "I tend to over-polish dashboards.\nI used to spend extra hours on small details nobody asked for. Now I set a time limit for each task and ship a first version early, then improve it with feedback.",
+      "mode": "base",
+      "topic": false
+    },
+    {
+      "id": "disagreement",
+      "title": "Tell me about a disagreement at work",
+      "triggers": [
+        "\\bdisagreement\\b",
+        "\\bconflict\\b"
+      ],
+      "text": "At Northwind, Sales and Finance defined 'active customer' in different ways.\nI called one meeting, showed both definitions with real numbers, and we agreed on a single definition. It is documented now, so the same question does not come back.",
+      "mode": "base",
+      "topic": false
+    },
+    {
+      "id": "airflow",
+      "title": "Have you used Airflow?",
+      "triggers": [
+        "\\bairflow\\b"
+      ],
+      "text": "I haven't used Airflow directly, but I schedule pipelines every week.\nAt Northwind I run dbt models and Python scripts on a schedule, with tests that alert the team. So the ideas are familiar, and I'd pick up Airflow quickly.",
+      "mode": "base",
+      "topic": false
+    },
+    {
+      "id": "salary",
+      "title": "What are your salary expectations?",
+      "triggers": [
+        "\\bsalary\\b",
+        "\\bcompensation\\b",
+        "\\b(pay|rate) expectations?\\b"
+      ],
+      "text": "",
+      "mode": "fixed",
+      "topic": false
+    },
+    {
+      "id": "availability",
+      "title": "Availability, notice period and start date",
+      "triggers": [
+        "\\bnotice period\\b",
+        "\\bwhen (can|could) you start\\b",
+        "\\bhow many hours\\b"
+      ],
+      "text": "",
+      "mode": "fixed",
+      "topic": false
+    },
+    {
+      "id": "visa",
+      "title": "Work authorization",
+      "triggers": [
+        "\\bwork (authorization|permit)\\b",
+        "\\bvisa\\b"
+      ],
+      "text": "",
+      "mode": "fixed",
+      "topic": false
+    }
+  ]
+}

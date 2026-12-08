@@ -1,0 +1,13 @@
+{
+  "name": "Cue",
+  "short_name": "Cue",
+  "description": "Assistente de entrevistas ao vivo",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111214",
+  "theme_color": "#111214",
+  "icons": [
+    { "src": "brand/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "brand/cue-app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

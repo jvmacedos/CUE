@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#111214">
+<title>Cue · entrevistas</title>
+<link rel="icon" href="brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="brand/favicon-16.png">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-live="off">
+
+<header class="bar">
+  <a class="brand" href="/" aria-label="Cue">
+    <img class="logo logo-dark" src="brand/cue-logo-branco.svg" alt="Cue" width="88" height="28">
+    <img class="logo logo-light" src="brand/cue-logo.svg" alt="" width="88" height="28">
+    <span class="tag">entrevista</span>
+  </a>
+
+  <div class="chips">
+    <label class="chip pick" title="Perfil que o agente usa para responder">Perfil <select id="profileSel" aria-label="Perfil"></select></label>
+    <span class="chip"><span class="dot" id="dotWs"></span><span id="wsTxt">servidor</span></span>
+    <span class="chip"><span class="dot" id="dotLive"></span><span id="liveTxt">áudio desligado</span><span class="meter" aria-hidden="true"><i id="lvl"><b></b><b></b><b></b><b></b><b></b></i></span></span>
+  </div>
+
+  <div class="actions">
+    <label class="switch" title="Responde sozinho quando o entrevistador para de falar">
+      <input type="checkbox" id="auto" checked><span class="track"></span><span>responder sozinho</span>
+    </label>
+    <button id="btnNow" class="btn" title="Atalho: R">Responder agora <kbd>R</kbd></button>
+    <button id="btnClear" class="btn ghost" title="Atalho: Esc">Limpar <kbd>Esc</kbd></button>
+    <label class="switch" title="Lê a tela sozinho quando ela muda (e para de mudar). Gasta mais pedidos do Gemini.">
+      <input type="checkbox" id="autoScreen"><span class="track"></span><span>ler tela sozinho</span>
+    </label>
+    <button id="btnScreen" class="btn" title="Lê a tela compartilhada e responde (atalho: L)" disabled>Ler tela <kbd>L</kbd></button>
+    <a href="preparar.html" id="btnPrep" class="btn" title="Guardar suas informações, preparar respostas com IA e revisar">Preparar</a>
+    <button id="btnPip" class="btn" title="Janela flutuante sempre por cima, para arrastar perto da câmera">Janelinha</button>
+    <button class="btn ghost icon" id="btnTheme" type="button" aria-label="Alternar tema claro e escuro" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.2"/><path class="sun" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/><path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+    <button id="btnCapture" class="btn primary">Capturar áudio da chamada</button>
+  </div>
+</header>
+
+<main class="shell">
+  <div id="msgs" role="alert"></div>
+
+  <div class="grid">
+    <section class="stage">
+      <div id="floatZone">
+        <div class="pipbar">
+          <button class="btn" data-act="lock" aria-pressed="false" title="Travar a resposta (T)">Travar</button>
+          <button class="btn" data-act="now" title="Responder agora (R)">Agora</button>
+          <button class="btn" data-act="screen" title="Ler a tela (L)">Tela</button>
+          <button class="btn ghost" data-act="clear" title="Limpar (Esc)">Limpar</button>
+        </div>
+
+        <section class="card hero" id="answerCard" aria-live="polite">
+          <div class="lbl">
+            <span>Resposta</span>
+            <span class="lbl-right">
+              <button type="button" class="lockbtn" id="btnLock" data-act="lock" aria-pressed="false" title="Travar a resposta na tela (T). Respostas novas ficam guardadas até você destravar.">Travar</button>
+              <span class="fsctl" role="group" aria-label="Tamanho da letra">
+                <button type="button" id="btnFsDown" title="Letra menor (-)" aria-label="Letra menor">A−</button>
+                <output id="fsVal">21</output>
+                <button type="button" id="btnFsUp" title="Letra maior (+)" aria-label="Letra maior">A+</button>
+              </span>
+              <span id="timing"></span>
+            </span>
+          </div>
+          <div id="answer" class="idle">
+            <div class="empty">
+              <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path class="br" d="M6 18V10Q6 6 10 6H18M46 6H54Q58 6 58 10V18M58 46V54Q58 58 54 58H46M18 58H10Q6 58 6 54V46"/><rect class="b" style="--d:.3s" x="15.5" y="27" width="5" height="10" rx="2.5"/><rect class="b" style="--d:.15s" x="22.5" y="21" width="5" height="22" rx="2.5"/><rect class="b peak" style="--d:0s" x="29.5" y="17" width="5" height="30" rx="2.5"/><rect class="b" style="--d:.2s" x="36.5" y="23" width="5" height="18" rx="2.5"/><rect class="b" style="--d:.4s" x="43.5" y="28" width="5" height="8" rx="2.5"/></svg>
+              <strong>Pronto para ouvir</strong>
+              <p>Clique em <b>Capturar áudio da chamada</b>. A resposta aparece aqui, já em frases para você ler em voz alta.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" id="questionCard">
+          <div class="lbl"><span>Pergunta detectada</span></div>
+          <div id="question">–</div>
+          <div class="frame"><img id="shot" alt="Quadro da tela que foi lido" hidden></div>
+        </section>
+
+        <section class="card" id="prevCard" hidden>
+          <div class="lbl"><span>Anterior</span></div>
+          <div id="prev"></div>
+        </section>
+      </div>
+
+      <form id="form" class="command">
+        <input type="text" id="typed" placeholder="Ou digite/cole uma pergunta e aperte Enter" autocomplete="off" aria-label="Digitar uma pergunta">
+        <button class="btn primary" type="submit">Enviar</button>
+      </form>
+    </section>
+
+    <aside class="rail">
+      <section class="card">
+        <div class="lbl"><span>Transcrição do entrevistador</span></div>
+        <div id="transcript">–</div>
+      </section>
+
+      <details class="card help asks" id="asksCard" open>
+        <summary>Perguntas para você fazer</summary>
+        <ol id="askList"></ol>
+        <p class="hint">Se precisar: "Sorry, could you repeat that?" · "Do you mean...?" · "Could you give me an example?" · "Let me think for a second." · "Did that answer your question?"</p>
+      </details>
+
+      <details class="card help">
+        <summary>Como usar</summary>
+        <ol>
+          <li><b>Antes da chamada:</b> em <a href="preparar.html">Preparar</a> você guarda as suas informações, cola a vaga, escreve suas regras e usa uma IA para organizar a memória, escrever respostas e revisar. Escolha o perfil no topo.</li>
+          <li>Clique em <b>Capturar áudio da chamada</b>, escolha a janela ou a tela da chamada e marque <b>compartilhar áudio</b>.</li>
+          <li>Só o som da chamada é transcrito, <b>não o seu microfone</b>. A barrinha ao lado de "ouvindo" deve mexer quando o entrevistador fala.</li>
+          <li><b>Ler tela:</b> depois de capturar, escolha a janela/tela da chamada (marque a opção de vídeo da tela que ele compartilha). <b>Ler tela</b> (<kbd>L</kbd>) manda uma foto da tela ao Gemini: pergunta digitada no chat, slide, exercício de código ou SQL. A miniatura aparece em "Pergunta detectada" para você conferir o que ele leu. Com <b>ler tela sozinho</b>, ele lê quando a tela muda e fica parada por ~3 s. A imagem sai do seu computador para o Gemini, então não deixe nada pessoal aberto na janela escolhida.</li>
+          <li>Quando ele para de falar, a resposta aparece. <kbd>R</kbd> responde agora, <kbd>Esc</kbd> limpa, <kbd>+</kbd> e <kbd>−</kbd> mudam a letra, <kbd>T</kbd> trava a resposta na tela (as novas ficam guardadas até você destravar).</li>
+          <li><b>Janelinha</b> abre uma janela pequena sempre por cima: arraste para perto da câmera.</li>
+          <li><b>Como ler sem parecer leitura:</b> a barrinha azul é uma respirada curta; a pílula <span class="legend-pill">⏸</span> é pausa longa, olhando para a câmera; <b style="color:var(--accent)">…</b> é pausa para pensar (diga o "hmm" ou "deixa eu pensar" que está escrito); palavra <u>sublinhada</u> é a que você enfatiza. Nada disso é falado. Não leia frase inteira de uma vez: olhe, fale um pedaço, volte ao texto.</li>
+        </ol>
+      </details>
+    </aside>
+  </div>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

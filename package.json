@@ -1,0 +1,19 @@
+{
+  "name": "cue",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node scripts/check.js",
+    "eval": "node scripts/eval.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "ws": "^8.23.1"
+  },
+  "description": "Assistente de entrevistas ao vivo: escuta a chamada, lê a tela e escreve respostas a partir dos seus próprios fatos.",
+  "engines": {
+    "node": ">=20.12"
+  }
+}

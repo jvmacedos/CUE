@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#111214">
+<title>Preparar · Cue</title>
+<link rel="icon" href="brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="brand/favicon-16.png">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="preparar.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="/" aria-label="Cue">
+    <img class="logo logo-dark" src="brand/cue-logo-branco.svg" alt="Cue" width="88" height="28">
+    <img class="logo logo-light" src="brand/cue-logo.svg" alt="" width="88" height="28">
+    <span class="tag">preparar</span>
+  </a>
+  <div class="chips">
+    <label class="chip pick">Perfil <select id="profileSel" aria-label="Perfil"></select></label>
+    <span class="chip"><span class="dot" id="saveDot"></span><span id="saveTxt">–</span></span>
+  </div>
+  <div class="actions">
+    <button class="btn ghost" id="btnNew" type="button">Novo perfil</button>
+    <button class="btn ghost danger-text" id="btnDel" type="button">Excluir</button>
+    <button class="btn ghost icon" id="btnTheme" type="button" aria-label="Alternar tema claro e escuro" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.2"/><path class="sun" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/><path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+    <button class="btn primary" id="btnSave" type="button">Salvar <kbd>Ctrl S</kbd></button>
+    <a class="btn" href="/" id="goLive">Ir para a entrevista →</a>
+  </div>
+</header>
+
+<main class="shell prep">
+  <div id="msgs" role="alert"></div>
+
+  <!-- primeira vez -->
+  <section class="card welcome" id="welcome" hidden>
+    <svg class="hero-mark" viewBox="0 0 64 64" aria-hidden="true"><path class="br" d="M6 18V10Q6 6 10 6H18M46 6H54Q58 6 58 10V18M58 46V54Q58 58 54 58H46M18 58H10Q6 58 6 54V46"/><rect class="b" x="15.5" y="27" width="5" height="10" rx="2.5"/><rect class="b" x="22.5" y="21" width="5" height="22" rx="2.5"/><rect class="b peak" x="29.5" y="17" width="5" height="30" rx="2.5"/><rect class="b" x="36.5" y="23" width="5" height="18" rx="2.5"/><rect class="b" x="43.5" y="28" width="5" height="8" rx="2.5"/></svg>
+    <h1>Vamos preparar a sua entrevista</h1>
+    <p>O agente só responde bem se souber sobre <b>você</b>. Aqui você guarda o que ele pode dizer (currículo, histórias, números), a vaga, as suas regras, e usa uma IA para organizar tudo e escrever as respostas <b>antes</b> da chamada. Tudo fica só no seu computador, na pasta <code>perfis/</code>.</p>
+    <form id="welcomeForm" class="inline-form">
+      <input id="welcomeName" type="text" placeholder="Seu nome" autocomplete="off" required>
+      <button class="btn primary" type="submit">Criar meu perfil</button>
+      <button class="btn" type="button" id="welcomeExample">Ver um exemplo pronto</button>
+    </form>
+  </section>
+
+  <div id="editor" hidden>
+    <nav class="tabs" role="tablist" aria-label="Etapas da preparação">
+      <button role="tab" data-tab="info" aria-selected="true"><i>1</i> Você</button>
+      <button role="tab" data-tab="job" aria-selected="false"><i>2</i> Vaga</button>
+      <button role="tab" data-tab="rules" aria-selected="false"><i>3</i> Regras</button>
+      <button role="tab" data-tab="memory" aria-selected="false"><i>4</i> Memória <span class="ai">IA</span></button>
+      <button role="tab" data-tab="answers" aria-selected="false"><i>5</i> Respostas <span class="ai">IA</span></button>
+      <button role="tab" data-tab="review" aria-selected="false"><i>6</i> Revisão <span class="ai">IA</span></button>
+    </nav>
+
+    <!-- 1 · você -->
+    <section class="panel" data-panel="info">
+      <div class="two">
+        <div class="stack">
+          <div class="card">
+            <div class="lbl"><span>Quem é você</span></div>
+            <div class="fields">
+              <label>Nome<input id="fName" type="text" maxlength="80"></label>
+              <label>Idioma da entrevista<input id="fLanguage" type="text" list="langs" maxlength="40" placeholder="English"></label>
+              <label>Nível <input id="fLevel" type="text" list="levels" maxlength="40" placeholder="C1"></label>
+              <label class="wide">Vaga que você quer (opcional)<input id="fRole" type="text" maxlength="200" placeholder="Ex.: Analytics Engineer na Empresa X"></label>
+            </div>
+            <datalist id="langs"><option>English</option><option>Brazilian Portuguese</option><option>Spanish</option><option>French</option><option>German</option></datalist>
+            <datalist id="levels"><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option><option>native</option></datalist>
+          </div>
+          <div class="card">
+            <div class="lbl"><span>Minhas informações</span><span class="count" id="aboutCount"></span></div>
+            <textarea id="fAbout" class="big" spellcheck="false" placeholder="Cole aqui o seu currículo e escreva em frases o que ele não conta: o que você fez, como e com qual resultado. Histórias, números, pontos fortes, uma fraqueza real, o que você NÃO fez ainda…"></textarea>
+            <div class="row">
+              <label class="btn ghost file">Importar .txt / .md<input type="file" id="fFile" accept=".txt,.md,.markdown,text/plain,text/markdown" hidden></label>
+              <span class="hint">PDF e Word: abra, copie o texto e cole aqui.</span>
+            </div>
+          </div>
+        </div>
+        <aside class="card tips">
+          <div class="lbl"><span>Como escrever (recomendações)</span></div>
+          <ol>
+            <li><b>Números em tudo que puder.</b> Tamanho, tempo, porcentagem, dinheiro, antes e depois: "o relatório levava 55 min e passou a 9".</li>
+            <li><b>Uma história por tipo de pergunta:</b> desafio, desacordo, erro, prazo curto, liderança, aprender algo rápido. Escreva: situação → o que <i>você</i> fez → resultado.</li>
+            <li><b>Diga "eu", não "a equipe".</b> O entrevistador quer saber a sua parte.</li>
+            <li><b>Lacunas honestas.</b> Liste o que você não fez e o mais parecido que fez. O agente ajuda a "ligar" um ao outro, sem fingir.</li>
+            <li><b>Uma fraqueza real</b> e o que você faz a respeito. Sem "perfeccionista" vazio.</li>
+            <li><b>Nomes e datas certos:</b> empresas, cargos, ferramentas, períodos. É o que mais se confere depois.</li>
+            <li><b>Não escreva o que você não diria na chamada.</b> O agente só usa o que está aqui, e o texto vai para o Gemini.</li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2 · vaga -->
+    <section class="panel" data-panel="job" hidden>
+      <div class="two">
+        <div class="card">
+          <div class="lbl"><span>Vaga e empresa</span><span class="count" id="jobCount"></span></div>
+          <textarea id="fJob" class="big" spellcheck="false" placeholder="Cole o anúncio da vaga inteiro, o que você leu no site da empresa, produtos, valores, nome e cargo de quem vai entrevistar, as etapas do processo, o que o recrutador disse…"></textarea>
+        </div>
+        <aside class="card tips">
+          <div class="lbl"><span>Recomendações</span></div>
+          <ol>
+            <li><b>Cole o anúncio completo.</b> A IA descobre sozinha o que eles pedem e liga com os seus fatos.</li>
+            <li><b>Acrescente o que você pesquisou:</b> produtos, clientes, notícias, valores. Escreva de onde veio ("do site deles").</li>
+            <li><b>Etapas e entrevistadores:</b> o agente se ajusta se é uma ligação com RH ou uma entrevista técnica.</li>
+            <li><b>Troque este campo a cada entrevista.</b> Suas informações (aba 1) continuam; só a vaga muda. Para várias vagas muito diferentes, crie um perfil para cada.</li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3 · regras -->
+    <section class="panel" data-panel="rules" hidden>
+      <div class="two">
+        <div class="stack">
+          <div class="card">
+            <div class="lbl"><span>Minhas regras</span></div>
+            <textarea id="fRules" class="mid" spellcheck="false" placeholder="Ex.:&#10;- Nunca dizer que usei Airflow. Dizer que usei dbt e que aprenderia Airflow.&#10;- Não falar de idade, família ou saúde.&#10;- Não citar nomes de clientes."></textarea>
+          </div>
+          <div class="card">
+            <div class="lbl"><span>Perguntas para você fazer (uma por linha)</span></div>
+            <textarea id="fAsk" class="mid" spellcheck="false" placeholder="What does the first 90 days look like?&#10;What are the next steps after this call?"></textarea>
+          </div>
+          <div class="card">
+            <div class="lbl"><span>Vocabulário (nomes que a transcrição erra)</span></div>
+            <textarea id="fVocab" class="short" spellcheck="false" placeholder="Separe por vírgula ou linha: nomes de empresas, ferramentas, siglas…"></textarea>
+          </div>
+        </div>
+        <aside class="card tips">
+          <div class="lbl"><span>Recomendações</span></div>
+          <ol>
+            <li><b>Regras valem mais que tudo.</b> O agente as segue acima das outras instruções (menos o formato e a regra sobre IA).</li>
+            <li><b>Temas só seus:</b> salário, horas, disponibilidade, aviso prévio, visto e mudança de país. Escreva a sua resposta na aba 5 como <b>Fixa</b>. Sem resposta escrita, o agente mostra a faixa vermelha "Tema só seu" e você responde por conta própria.</li>
+            <li><b>Diga o que nunca falar:</b> tecnologias que você não usou, números confidenciais, nomes de clientes, assuntos pessoais.</li>
+            <li><b>Corrija o agente aqui.</b> Se ele disse algo que você não diria, escreva a regra que impede.</li>
+            <li><b>Vocabulário:</b> sem ele, "dbt" vira "debate" e "Kubernetes" vira outra coisa.</li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4 · memória -->
+    <section class="panel" data-panel="memory" hidden>
+      <div class="two">
+        <div class="stack">
+          <div class="card">
+            <div class="lbl"><span>Memória do agente</span><span class="count" id="memCount"></span></div>
+            <p class="lead">Uma IA lê tudo o que você escreveu (abas 1 a 3) e monta uma <b>ficha organizada</b>: papéis, histórias com resultado, lacunas honestas, o que liga a vaga aos seus fatos. É isto que o agente consulta a cada pergunta. Você pode editar à mão.</p>
+            <div class="row">
+              <button class="btn primary" id="btnMemory" type="button">Organizar a memória com IA</button>
+              <span class="status" id="memStatus"></span>
+            </div>
+            <textarea id="fMemory" class="big" spellcheck="false" placeholder="Ainda vazia. Sem memória, o agente usa o texto bruto da aba 1 e da aba 2."></textarea>
+          </div>
+        </div>
+        <aside class="card tips">
+          <div class="lbl"><span>Como funciona</span></div>
+          <ol>
+            <li>A IA <b>não inventa</b>: o que faltar vira "Not provided" e aparece como pergunta na aba 6.</li>
+            <li><b>Confira tudo.</b> Números, datas, nomes. Corrija na caixa ao lado; o agente usa o que está escrito aqui.</li>
+            <li>Mudou algo nas abas 1 a 3? Clique de novo. A IA mantém o que você já editou e atualiza o resto.</li>
+            <li>Deixe vazia se preferir que o agente use o texto bruto.</li>
+          </ol>
+          <p class="hint" id="modelHint"></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 5 · respostas -->
+    <section class="panel" data-panel="answers" hidden>
+      <div class="card">
+        <div class="lbl"><span>Respostas prontas</span><span class="count" id="ansCount"></span></div>
+        <p class="lead">Respostas escritas por você (ou pela IA, que você revisa). O agente usa cada uma como <b>base</b> quando a pergunta combina. <b>Instantânea</b> aparece na hora, sem chamar a IA. <b>Fixa</b> aparece palavra por palavra e protege temas só seus (salário, horas, visto…).</p>
+        <div class="row">
+          <button class="btn primary" id="btnGen" type="button">Gerar respostas com IA</button>
+          <button class="btn" id="btnAdd" type="button">+ Nova resposta</button>
+          <span class="status" id="genStatus"></span>
+        </div>
+        <form id="testForm" class="inline-form test">
+          <input id="testQ" type="text" placeholder="Teste: digite uma pergunta e veja qual resposta aparece na hora" autocomplete="off">
+          <button class="btn" type="submit">Testar</button>
+          <span class="status" id="testOut"></span>
+        </form>
+      </div>
+      <div id="answerList" class="alist"></div>
+    </section>
+
+    <!-- 6 · revisão -->
+    <section class="panel" data-panel="review" hidden>
+      <div class="two">
+        <div class="stack">
+          <div class="card">
+            <div class="lbl"><span>Revisão com IA</span></div>
+            <p class="lead">Uma IA age como treinador: confere se faltam números e histórias, lacunas sem ponte, temas sensíveis sem resposta, afirmações arriscadas e respostas longas demais para falar.</p>
+            <div class="row">
+              <button class="btn primary" id="btnReview" type="button">Revisar meu material</button>
+              <span class="status" id="revStatus"></span>
+            </div>
+            <div id="reviewOut" class="review"></div>
+          </div>
+        </div>
+        <aside class="card tips">
+          <div class="lbl"><span>Antes de ir para a chamada</span></div>
+          <ol class="check">
+            <li>Respostas <b>Fixas</b> (salário, horas, visto…) escritas por você.</li>
+            <li>Todas as sugestões de severidade <b>alta</b> resolvidas.</li>
+            <li>Você <b>leu em voz alta</b> cada resposta e ela soa como você.</li>
+            <li>Vocabulário com os nomes certos.</li>
+            <li><code>npm run check</code> sem erro e <code>npm run eval</code> lido (veja o README).</li>
+            <li>Teste o áudio: capture a chamada e veja a barrinha mexer.</li>
+            <li>Confira as regras da empresa sobre ajuda externa na entrevista. A decisão é sua.</li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script type="module" src="preparar.js"></script>
+</body>
+</html>
